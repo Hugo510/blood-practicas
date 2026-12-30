@@ -15,6 +15,6 @@ Este repositorio toma ideas de organización y experiencia de práctica. Los enu
 - El progreso se guarda localmente y se revalida al cambiar el código relevante.
 - La herramienta se ejecuta bajo demanda. No implementa el modo watch ni la interfaz interactiva de Rustlings.
 - No hay cuentas, servidor, telemetría ni CI para usar la ruta.
-- Este material acompaña la [documentación oficial de Blood 0.0.26](https://github.com/anomalyco/blood/tree/v0.0.26/docs/guide); no la sustituye.
+- Este material acompaña la [documentación oficial de Blood 0.0.28](https://github.com/anomalyco/blood/tree/v0.0.28/docs/guide); no la sustituye.
 
 Consulta de referencias: 30 de diciembre de 2026. Material independiente, sin afiliación con esos proyectos.

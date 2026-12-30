@@ -1,6 +1,6 @@
 # Aportar a la ruta
 
-El objetivo es aprender de forma gradual con Blood 0.0.26. Una buena incorporación enseña un concepto, tiene límites explícitos y permite comprobar avance sin revelar la solución.
+El objetivo es aprender de forma gradual con Blood 0.0.28. Una buena incorporación enseña un concepto, tiene límites explícitos y permite comprobar avance sin revelar la solución.
 
 Consulta el [código de conducta](CODE_OF_CONDUCT.md). Para dudas o errores usa los formularios de issues; para información sensible consulta [SECURITY.md](SECURITY.md).
 

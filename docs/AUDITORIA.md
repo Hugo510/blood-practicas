@@ -1,5 +1,7 @@
 # Auditoría del material y las herramientas
 
+> Auditoría histórica ejecutada con 0.0.26. La versión actual del curso es 0.0.28; consulta su [migración y revalidación](MIGRACION-0.0.28.md). Los datos de esta auditoría original se conservan como registro.
+
 Revisión de los 12 ejercicios sobre la base `a2b97f7`, con las correcciones descritas aquí. Entorno ejecutado: Windows x86-64, PowerShell 7.7, Blood 0.0.26 y LLVM 23.1.7. La versión del compilador queda fijada en package.blood.
 
 ## Hallazgos corregidos

@@ -1,27 +1,28 @@
-# Validación
+# Validación actual · Blood 0.0.28
 
-Entorno: Windows x86-64, Blood 0.0.26, LLVM 23.1.7 y Visual Studio Build Tools 2022.
+Entorno ejecutado: Windows x86-64, PowerShell 7.7, LLVM 23.1.7 y Visual Studio Build Tools 2022. El pin y el compilador instalado son 0.0.28.
 
-## Ruta guiada
+La evidencia por ejercicio, comandos y alcance está en [MIGRACION-0.0.28.md](MIGRACION-0.0.28.md). La [auditoría original](AUDITORIA.md) conserva su contexto histórico de 0.0.26.
 
-- `blood check`: correcto con las 12 implementaciones todavía pendientes.
-- Seis ejemplos comentados de nivel: sus siete bloques de test pasan tanto en VM como en native, incluido el caso generativo.
-- Los 31 bloques de test de los retos pasan con implementaciones de referencia en una copia temporal independiente. Esas soluciones no se publican.
-- Se agregaron siete bloques de casos límite sin quitar los tests originales: empates, rangos exclusivos, números grandes, bytes UTF-8, entradas inválidas y fronteras de paginación.
-- `scripts/probar-herramientas.ps1`: 27 comprobaciones locales de catálogo, enlaces y comportamiento del selector. Usa un compilador simulado en un directorio temporal y no altera el progreso del alumno.
-- Con Blood real, el selector registra correctamente un reto aprobado en VM y otro en native en una copia temporal. En el clon del alumno, el primer reto sigue fallando por la aserción esperada y continúa pendiente.
-- Los cinco tests de los ejemplos originales pasan y el saludo inicial sigue ejecutándose.
+| Comprobación | Resultado observado |
+|---|---|
+| Sintaxis y tipos de las 12 plantillas | blood check correcto |
+| Lint | Código 0; dos consejos esperados en plantillas de 10 y 11 |
+| Retos con referencias, usando el selector real | 31 bloques aprobados; 12/12 en la copia temporal |
+| Plantillas sin resolver | Los 12 ejercicios fallan como corresponde, sin rechazo por sintaxis o motor |
+| Curso completo con referencias en native | 43 bloques aprobados |
+| Conceptos y ejemplos iniciales en VM | 7 + 5 bloques aprobados |
+| Matriz ampliada de contratos en release | 58 bloques aprobados |
+| Errores deliberados | 12 variantes incorrectas rechazadas por los tests del curso |
+| Ownership negativo | 3 programas rechazados con diagnóstico esperado |
+| Herramientas, catálogo, enlaces e higiene documental | 27 comprobaciones aprobadas |
+| Compilación y ejecución | .exe y blood run correctos |
+| Conservación de los retos | Las 12 implementaciones mantienen contenido idéntico y progreso 0/12 |
 
-## Punto de partida
+## Interpretar los resultados
 
-Se comprobó que cada uno de los 12 filtros `eNN_` falla al menos una aserción con la implementación provisional, sin rechazo por compilación o motor. Ese comportamiento sigue siendo el objetivo de las plantillas.
+Los casos correctos e incorrectos se ejecutaron en copias temporales, sin publicar soluciones ni marcar tu progreso. Un blood test global rojo es esperado mientras haya plantillas pendientes.
 
-## Revisión de contratos
+La matriz repite los dominios completos de doble y paginación hasta 1,000,000 incluido, factorial hasta 20 y las tres variantes de envío. Los demás ejercicios tienen casos de frontera y muestras; no se recorrieron todos los valores posibles de u64.
 
-Se hizo además una [auditoría individual](AUDITORIA.md) de dominios, casos límite, implementación de las herramientas y estructura comunitaria. El informe distingue muestras, recorridos completos, pruebas de mutación y limitaciones.
-
-## Límites
-
-Los tests son criterios mínimos para practicar; no prueban exhaustivamente todos los valores ni todas las reglas de estilo del enunciado. El seguimiento local comprueba una versión concreta de los archivos, no la comprensión ni la autoría de la solución. Añade casos propios y explica tus decisiones.
-
-No se validaron aquí otros sistemas operativos. La prueba de herramientas usa archivos .cmd y está preparada para Windows. No se añadió CI ni se requieren servicios externos.
+La validación no certifica comprensión, ausencia de copias, seguridad del compilador ni compatibilidad con otros sistemas operativos. Añade casos propios y revisa la implementación. No se añadió CI ni se requieren servicios externos.

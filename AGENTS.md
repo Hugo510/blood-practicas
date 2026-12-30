@@ -1,6 +1,6 @@
 # Blood practice repository
 
-Use Blood 0.0.26 documentation and the installed `blood guide` cards. Run `blood check` after edits. Run only the target exercise tests with `blood test -k eNN_ --engine vm`; exercise 11 needs `--engine native` on Windows. The PowerShell selector chooses the engine automatically.
+Use Blood 0.0.28 documentation and the installed `blood guide` cards. Run `blood check` after edits. Run only the target exercise tests with `blood test -k eNN_ --engine vm`; exercise 11 needs `--engine native` on Windows. The PowerShell selector chooses the engine automatically.
 
 The exercise implementations intentionally start incomplete. A red assertion is expected; syntax errors are not. Do not change tests to accept incorrect implementations. Do not solve later exercises unless the learner asks. Prefer hints and explain compiler diagnostics. Preserve the original examples in the repository root.
 

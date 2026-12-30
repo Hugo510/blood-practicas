@@ -1,5 +1,13 @@
 # Cambios
 
+## Blood 0.0.28
+
+- Compilador y pin actualizados desde 0.0.26; documentación actual enlazada a 0.0.28.
+- Revalidación completa de los 12 retos, 43 bloques del curso, 58 de la matriz ampliada, 12 variantes incorrectas, 3 casos negativos de ownership y 27 controles de herramientas.
+- La simulación de versión del selector deriva sus valores del pin del proyecto.
+- Las implementaciones de los retos permanecen idénticas y pendientes; el historial se conserva.
+- Evidencia actual en docs/MIGRACION-0.0.28.md; auditoría y primera sesión conservadas como documentos históricos.
+
 ## Documentación portable
 
 - Comandos de entrada relativos y PATH basado en variables del entorno.

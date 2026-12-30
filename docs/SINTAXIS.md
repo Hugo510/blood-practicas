@@ -1,4 +1,4 @@
-# Sintaxis de bolsillo · Blood 0.0.26
+# Sintaxis de bolsillo · Blood 0.0.28
 
 Estos fragmentos son notación de referencia; abre los ejemplos `conceptos.blood` para código completo y ejecutable.
 
@@ -21,4 +21,4 @@ Estos fragmentos son notación de referencia; abre los ejemplos `conceptos.blood
 
 No se usan puntos y coma. `str.len()` cuenta bytes, no caracteres visibles. No clones automáticamente para silenciar un problema de préstamos: identifica primero quién posee el dato.
 
-Consulta `blood guide language`, `blood guide ownership` y `blood guide effects`, o las [guías de la versión](https://github.com/anomalyco/blood/tree/v0.0.26/docs/guide).
+Consulta `blood guide language`, `blood guide ownership` y `blood guide effects`, o las [guías de la versión](https://github.com/anomalyco/blood/tree/v0.0.28/docs/guide).

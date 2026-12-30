@@ -30,6 +30,13 @@ function Get-Guardados {
 
 try {
     $realRepo = Split-Path -Parent $PSScriptRoot
+    $manifiesto = Get-Content -LiteralPath (Join-Path $realRepo 'package.blood') -Raw
+    $pin = [regex]::Match($manifiesto, 'toolchain:\s*"(?<version>\d+\.\d+\.\d+)"')
+    if (-not $pin.Success) { throw 'Falta un pin válido de toolchain en package.blood.' }
+    $versionCurso = $pin.Groups['version'].Value
+    $partes = $versionCurso.Split('.')
+    $partes[2] = ([int]$partes[2] + 1).ToString()
+    $versionDistinta = $partes -join '.'
     $realCatalogo = @(Get-Content -LiteralPath (Join-Path $PSScriptRoot 'ejercicios.json') -Raw | ConvertFrom-Json)
     $ids = @($realCatalogo | ForEach-Object Id)
     if ($ids.Count -eq 0 -or @($ids | Sort-Object -Unique).Count -ne $ids.Count) {
@@ -120,7 +127,7 @@ exit 0
 '@ | Set-Content -LiteralPath (Join-Path $fixture 'bin/fake-blood.ps1')
     "@echo off`r`npwsh -NoProfile -File `"%~dp0fake-blood.ps1`" %*`r`n" | Set-Content -LiteralPath (Join-Path $fixture 'bin/blood.cmd')
     $env:Path = (Join-Path $fixture 'bin') + ';' + $env:Path
-    $env:BLOOD_FAKE_VERSION = '0.0.26'
+    $env:BLOOD_FAKE_VERSION = $versionCurso
     $env:BLOOD_FAKE_LOG = Join-Path $fixture 'compiler.log'
     $env:BLOOD_FAKE_MUTATE_TARGET = Join-Path $fixture 'niveles/01-test/01/ejercicio.blood'
 
@@ -145,10 +152,10 @@ exit 0
     $r = Invoke-Selector @('-Continuar', '-Accion', 'leer')
     Assert-That ($r.Codigo -eq 0 -and $r.Texto -match 'Enunciado de prueba 01') 'Cambiar sus tests exige revalidar'
     $null = Invoke-Selector @('-Ejercicio', '1')
-    $env:BLOOD_FAKE_VERSION = '0.0.27'
+    $env:BLOOD_FAKE_VERSION = $versionDistinta
     $r = Invoke-Selector @('-Continuar', '-Accion', 'leer')
     Assert-That ($r.Codigo -eq 0 -and $r.Texto -match 'Enunciado de prueba 01') 'Cambiar el compilador exige revalidar'
-    $env:BLOOD_FAKE_VERSION = '0.0.26'
+    $env:BLOOD_FAKE_VERSION = $versionCurso
     foreach ($escenario in @('empty', 'skip', 'refused', 'missing', 'changed', 'checkfail')) {
         $r = Invoke-Selector @('-Ejercicio', '1') $escenario
         Assert-That ($r.Codigo -ne 0 -and -not (Get-Guardados).Contains('01')) "No registra un falso éxito: $escenario"

@@ -1,10 +1,10 @@
 # Blood · de los primeros pasos a los efectos
 
-**12 ejercicios · 6 niveles · español · Blood 0.0.26 · Windows x86-64**
+**12 ejercicios · 6 niveles · español · Blood 0.0.28 · Windows x86-64**
 
 Aprende leyendo un ejemplo pequeño, resolviendo un reto y comprobándolo con tests. Cada nivel tiene una introducción; cada ejercicio, tres pistas graduales. Las soluciones de los retos quedan a tu cargo.
 
-> Blood está en pre-alpha. Este material se comprobó con 0.0.26; una versión nueva puede requerir ajustes. [Preparar el entorno](docs/INSTALACION.md).
+> Blood está en pre-alpha. Este material se comprobó con 0.0.28; una versión nueva puede requerir ajustes. [Preparar el entorno](docs/INSTALACION.md).
 
 ## Tu primera sesión
 
@@ -76,7 +76,7 @@ Ese uso directo no registra progreso en el selector. Sustituye `e01_` por el pre
 - [Bitácora de aprendizaje](PROGRESO.md): comprensión y reflexión, aparte de los tests.
 - [Referencias del diseño](docs/REFERENCIAS.md): Rustlings, Go by Example y Exercism.
 - [Cómo aportar ejercicios](CONTRIBUTING.md): objetivos, límites y criterios de calidad.
-- [Validación](docs/VALIDACION.md), [auditoría por ejercicio](docs/AUDITORIA.md) y [cambios](CHANGELOG.md).
+- [Validación actual](docs/VALIDACION.md), [migración a 0.0.28](docs/MIGRACION-0.0.28.md), [auditoría original](docs/AUDITORIA.md) y [cambios](CHANGELOG.md).
 - [Ayuda](.github/SUPPORT.md), [código de conducta](CODE_OF_CONDUCT.md) y [seguridad](SECURITY.md).
 
 Los ejemplos de la primera sesión se conservan en `main.blood`, `ejercicios.blood` y `ejercicios_tests.blood`. `blood run` ejecuta ese saludo inicial; no selecciona un reto.
@@ -89,4 +89,4 @@ Este material se preparó con asistencia de agentes de código. Las comprobacion
 
 No requiere servicios externos ni credenciales. La ruta cubre fundamentos; no pretende cubrir todo Blood. [MIT](LICENSE). Material educativo independiente, sin afiliación con Anomaly ni con los proyectos de referencia.
 
-[Blood](https://blood-lang.org/) · [Guías 0.0.26](https://github.com/anomalyco/blood/tree/v0.0.26/docs/guide)
+[Blood](https://blood-lang.org/) · [Guías 0.0.28](https://github.com/anomalyco/blood/tree/v0.0.28/docs/guide)

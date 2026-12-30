@@ -8,7 +8,7 @@ El ejemplo enseña el concepto con otro problema; tu reto sigue en `ejercicio.bl
 
 ## Objetivo
 
-Implementa `leer_limite(path: str) -> u64 needs { std.sys.Fs }`. Lee el texto y elimina espacios exteriores con trim. Acepta el decimal que reconoce std.num.parse_u64 en Blood 0.0.26: permite signo + inicial y ceros a la izquierda. No acepta signo negativo, separadores, fracciones, prefijos de base ni contenido sobrante. Si falla la lectura o la conversión (incluido overflow), devuelve 25. Cero y u64.MAX son valores válidos. Esta política de respaldo es parte del ejercicio; en una aplicación real podrías distinguir las causas del fallo.
+Implementa `leer_limite(path: str) -> u64 needs { std.sys.Fs }`. Lee el texto y elimina espacios exteriores con trim. Acepta el decimal que reconoce std.num.parse_u64 en Blood 0.0.28: permite signo + inicial y ceros a la izquierda. No acepta signo negativo, separadores, fracciones, prefijos de base ni contenido sobrante. Si falla la lectura o la conversión (incluido overflow), devuelve 25. Cero y u64.MAX son valores válidos. Esta política de respaldo es parte del ejercicio; en una aplicación real podrías distinguir las causas del fallo.
 
 ## Trabajo
 

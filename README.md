@@ -9,7 +9,7 @@ Aprende leyendo un ejemplo pequeño, resolviendo un reto y comprobándolo con te
 ## Tu primera sesión
 
 ```powershell
-cd F:\proyectos\blood-practicas
+cd blood-practicas
 
 # Conoce el siguiente reto y lee su introducción de nivel.
 .\scripts\practicar.ps1 -Continuar -Accion leer
@@ -18,7 +18,7 @@ cd F:\proyectos\blood-practicas
 .\scripts\practicar.ps1 -Continuar
 ```
 
-Si todavía no has empezado, el primer reto es [Funciones y tipos](niveles/01-fundamentos/01-doble/README.md). El script muestra qué archivo editar. Si clonaste el repositorio en otra ubicación, ajusta `cd`. Para una copia nueva usa `git clone https://github.com/Hugo510/blood-practicas.git`.
+Si todavía no has empezado, el primer reto es [Funciones y tipos](niveles/01-fundamentos/01-doble/README.md). El script muestra qué archivo editar. Ejecuta `cd blood-practicas` desde la carpeta donde clonaste el repositorio. Para una copia nueva usa `git clone https://github.com/Hugo510/blood-practicas.git`.
 
 ## El ciclo de práctica
 
@@ -59,7 +59,7 @@ Al terminar: [mini inventario](docs/PROYECTO-FINAL.md), un proyecto abierto para
 
 El motor se elige automáticamente: VM para la mayoría y native para el ejercicio 11. Puedes elegir `-Motor native` si tu entorno lo permite. [Uso del selector y progreso](docs/PRACTICA.md).
 
-Sin PowerShell, puedes practicar directamente desde la raíz:
+En macOS o Linux puedes practicar directamente desde la raíz, sin PowerShell:
 
 ```text
 blood check
@@ -67,7 +67,7 @@ blood test -k e01_ --engine vm
 blood test -k e11_ --engine native
 ```
 
-Ese uso directo no registra progreso en el selector. El script requiere PowerShell 7; la validación de este repositorio se hizo en Windows.
+Ese uso directo no registra progreso en el selector. Sustituye `e01_` por el prefijo del reto, como `e02_`. Estos comandos en macOS y Linux son una alternativa documentada, todavía no validada en esos sistemas. El selector requiere PowerShell 7; la validación ejecutada de este repositorio se hizo en Windows.
 
 ## Material de apoyo
 
@@ -80,6 +80,10 @@ Ese uso directo no registra progreso en el selector. El script requiere PowerShe
 - [Ayuda](.github/SUPPORT.md), [código de conducta](CODE_OF_CONDUCT.md) y [seguridad](SECURITY.md).
 
 Los ejemplos de la primera sesión se conservan en `main.blood`, `ejercicios.blood` y `ejercicios_tests.blood`. `blood run` ejecuta ese saludo inicial; no selecciona un reto.
+
+## Herramientas utilizadas
+
+Este material se preparó con asistencia de agentes de código. Las comprobaciones ejecutadas y sus límites se documentan en la [validación](docs/VALIDACION.md) y la [auditoría](docs/AUDITORIA.md). [AGENTS.md](AGENTS.md) contiene instrucciones para esas herramientas y está escrito en inglés.
 
 ## Alcance y licencia
 

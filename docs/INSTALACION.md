@@ -19,15 +19,31 @@ Abre una terminal nueva:
 
 ```powershell
 blood --version
-cd F:proyectoslood-practicas
+cd blood-practicas
 blood check
 blood test -k greets
 blood run
 ```
 
-Si tu clon está en otra carpeta, ajusta `cd`. Los scripts resuelven la raíz a partir de su propia ubicación.
+Ejecuta `cd blood-practicas` desde la carpeta que contiene tu clon. Los scripts resuelven la raíz a partir de su propia ubicación.
 
 Si Blood no aparece en una terminal antigua, ciérrala y abre una nueva. Su instalación predeterminada está en `%LOCALAPPDATA%\Programs\Blood\bin`; comprueba el PATH de tu usuario.
+
+## macOS y Linux
+
+Con la versión fijada de Blood instalada, entra al clon y practica sin el selector de PowerShell:
+
+```sh
+cd blood-practicas
+blood check
+blood test -k e01_ --engine vm
+```
+
+Sustituye `e01_` por el prefijo del ejercicio; para el reto de archivos puedes usar `blood test -k e11_ --engine native`. Los tests de una plantilla pendiente deben fallar hasta completar su implementación. Esta alternativa no registra progreso en el selector y todavía no se ha validado en macOS ni Linux. Consulta los requisitos de cada sistema en la [documentación de Blood 0.0.26](https://github.com/anomalyco/blood/blob/v0.0.26/README.md).
+
+## Versiones posteriores
+
+El curso conserva el pin 0.0.26, que es la versión validada. Hay releases posteriores, como [0.0.28](https://github.com/anomalyco/blood/releases/tag/v0.0.28). Una actualización del curso requiere revisar las notas de 0.0.27 y 0.0.28 y volver a comprobar ejercicios, ejemplos y selector.
 
 ## Qué significa un fallo
 

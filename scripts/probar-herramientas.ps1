@@ -52,6 +52,14 @@ try {
     foreach ($doc in Get-ChildItem -LiteralPath $realRepo -Filter '*.md' -Recurse -File) {
         if ($doc.FullName -match '[\\/]\.git[\\/]') { continue }
         $texto = Get-Content -LiteralPath $doc.FullName -Raw
+        $control = [regex]::Match($texto, '[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]')
+        if ($control.Success) {
+            $codigo = 'U+{0:X4}' -f [int][char]$control.Value
+            throw "Carácter de control $codigo en $($doc.FullName)."
+        }
+        if ($texto -match '(?<![A-Za-z])[A-Za-z]:[\\/](?:Users|proyectos)[\\/]') {
+            throw "Ruta personal absoluta en $($doc.FullName); usa rutas relativas o variables del entorno."
+        }
         foreach ($link in [regex]::Matches($texto, '\[[^\]]+\]\(([^\s\)]+)\)')) {
             $destino = $link.Groups[1].Value
             if ($destino -match '^(https?://|#|mailto:)') { continue }
@@ -61,6 +69,8 @@ try {
         }
     }
     Assert-That $true 'Los enlaces locales de la documentación tienen destino'
+    Assert-That $true 'La documentación no contiene caracteres de control inesperados'
+    Assert-That $true 'Los ejemplos no dependen de rutas personales absolutas'
     [void](New-Item -ItemType Directory -Path (Join-Path $fixture 'scripts') -Force)
     [void](New-Item -ItemType Directory -Path (Join-Path $fixture 'bin') -Force)
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'practicar.ps1') -Destination (Join-Path $fixture 'scripts/practicar.ps1')

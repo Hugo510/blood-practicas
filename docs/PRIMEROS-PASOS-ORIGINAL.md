@@ -1,5 +1,7 @@
 # Prácticas de Blood
 
+> Documento histórico de la primera sesión, anterior a la ruta de 12 retos. Para empezar con el repositorio actual, sigue el [README principal](../README.md). Las referencias a cinco pruebas describen el estado inicial.
+
 Proyecto para aprender con Blood 0.0.26 en Windows.
 
 ## Empezar
@@ -7,7 +9,7 @@ Proyecto para aprender con Blood 0.0.26 en Windows.
 Abre una terminal nueva de PowerShell para cargar el PATH actualizado:
 
 ```powershell
-cd F:\proyectos\blood-practicas
+cd blood-practicas
 blood --version
 blood check
 blood test
@@ -17,7 +19,7 @@ blood run
 Si una terminal que ya estaba abierta no reconoce Blood, actualiza solo esa sesión:
 
 ```powershell
-$env:Path = 'C:\Users\Hugo\AppData\Local\Programs\Blood\bin;C:\Program Files\LLVM\bin;' + $env:Path
+$env:Path = "$env:LOCALAPPDATA\Programs\Blood\bin;${env:ProgramFiles}\LLVM\bin;" + $env:Path
 ```
 
 ## Archivos

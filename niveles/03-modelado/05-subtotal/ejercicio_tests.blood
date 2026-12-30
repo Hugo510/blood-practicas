@@ -10,3 +10,9 @@ test "e05_subtotal" {
 test "e05_limites_del_dominio" {
     assert subtotal(Linea { precio: 1000000, cantidad: 1000000 }) == 1000000000000
 }
+
+test "e05_unidades_y_cero_en_extremos" {
+    assert subtotal(Linea { precio: 1000000, cantidad: 0 }) == 0
+    assert subtotal(Linea { precio: 0, cantidad: 1000000 }) == 0
+    assert subtotal(Linea { precio: 1, cantidad: 1000000 }) == 1000000
+}

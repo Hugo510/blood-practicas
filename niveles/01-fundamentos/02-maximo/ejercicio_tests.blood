@@ -13,3 +13,9 @@ test "e02_empates" {
     assert maximo(1, 9, 9) == 9
     assert maximo(9, 1, 9) == 9
 }
+
+test "e02_extremos_u64" {
+    assert maximo(18446744073709551615u64, 0, 1) == 18446744073709551615u64
+    assert maximo(0, 18446744073709551615u64, 1) == 18446744073709551615u64
+    assert maximo(0, 1, 18446744073709551615u64) == 18446744073709551615u64
+}

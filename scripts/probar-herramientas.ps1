@@ -15,9 +15,10 @@ function Assert-That([bool]$Condicion, [string]$Mensaje) {
     Write-Host "ok: $Mensaje"
 }
 
-function Invoke-Selector([string[]]$Argumentos, [string]$Escenario = 'pass') {
+function Invoke-Selector([string[]]$Argumentos, [string]$Escenario = 'pass', [switch]$ErroresNativos) {
     $env:BLOOD_FAKE_SCENARIO = $Escenario
-    $salida = @(& pwsh -NoProfile -File (Join-Path $fixture 'scripts/practicar.ps1') @Argumentos 2>&1)
+    $entrada = if ($ErroresNativos) { 'scripts/con-preferencia.ps1' } else { 'scripts/practicar.ps1' }
+    $salida = @(& pwsh -NoProfile -File (Join-Path $fixture $entrada) @Argumentos 2>&1)
     return @{ Codigo = $LASTEXITCODE; Texto = $salida -join "`n" }
 }
 
@@ -63,6 +64,11 @@ try {
     [void](New-Item -ItemType Directory -Path (Join-Path $fixture 'scripts') -Force)
     [void](New-Item -ItemType Directory -Path (Join-Path $fixture 'bin') -Force)
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'practicar.ps1') -Destination (Join-Path $fixture 'scripts/practicar.ps1')
+    @'
+$PSNativeCommandUseErrorActionPreference = $true
+& (Join-Path $PSScriptRoot 'practicar.ps1') @args
+exit $LASTEXITCODE
+'@ | Set-Content -LiteralPath (Join-Path $fixture 'scripts/con-preferencia.ps1')
     $catalogo = foreach ($id in @('01', '02', '11')) {
         $carpeta = 'niveles/01-test/' + $id
         $dir = Join-Path $fixture $carpeta
@@ -144,6 +150,19 @@ exit 0
     Assert-That ($r.Codigo -ne 0 -and $r.Texto -match 'No existe') 'Rechaza ids que no están en el catálogo'
     $r = Invoke-Selector @('-Continuar', '-Ejercicio', '1')
     Assert-That ($r.Codigo -ne 0 -and $r.Texto -match 'no ambos') 'Rechaza selecciones incompatibles'
+    $r = Invoke-Selector -Argumentos @('-Ejercicio', '1') -Escenario 'fail' -ErroresNativos
+    Assert-That ($r.Codigo -ne 0 -and $r.Texto -match 'Todavía pendiente' -and -not (Get-Guardados).Contains('01')) 'Maneja fallos aunque el usuario active errores nativos'
+    $r = Invoke-Selector -Argumentos @('-Ejercicio', '1') -ErroresNativos
+    Assert-That ($r.Codigo -eq 0 -and (Get-Guardados).Contains('01')) 'Registra éxito con la preferencia nativa activada'
+    '{ invalid json' | Set-Content -LiteralPath (Join-Path $fixture '.practica/progreso.json')
+    $r = Invoke-Selector @('-Continuar', '-Accion', 'leer')
+    Assert-That ($r.Codigo -eq 0 -and $r.Texto -match 'Enunciado de prueba 01' -and $r.Texto -match 'No se pudo leer') 'Un progreso dañado se trata como pendiente con aviso'
+    foreach ($id in @('1', '2', '11')) {
+        $r = Invoke-Selector @('-Ejercicio', $id)
+        if ($r.Codigo -ne 0) { throw $r.Texto }
+    }
+    $r = Invoke-Selector @('-Continuar')
+    Assert-That ($r.Codigo -eq 0 -and $r.Texto -match 'Todos los ejercicios') 'Al terminar la ruta dirige al proyecto final'
     Write-Host "Correcto: $script:comprobaciones comprobaciones de integración. No se modificó tu progreso real."
 } finally {
     foreach ($nombre in $guardadas.Keys) {

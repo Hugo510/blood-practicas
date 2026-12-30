@@ -17,3 +17,7 @@ test "e10_valor_maximo" {
     let resultado = try validar(18446744073709551615u64)
     assert resultado is .Err(PorcentajeInvalido { valor: 18446744073709551615u64 })
 }
+
+test "e10_todos_los_validos" {
+    for n in 0..101 { assert validar(n)? == n }
+}

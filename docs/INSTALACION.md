@@ -1,6 +1,6 @@
 # Instalación y entorno
 
-Versión de referencia: Blood 0.0.26. En Windows, Blood 0.x es experimental.
+Versión de referencia: Blood 0.0.26, fijada con `toolchain: "0.0.26"` en package.blood. En Windows, Blood 0.x es experimental.
 
 ## Requisitos para Windows x86-64
 
@@ -11,7 +11,7 @@ Versión de referencia: Blood 0.0.26. En Windows, Blood 0.x es experimental.
 
 Sigue la [guía oficial de Windows de esta versión](https://github.com/anomalyco/blood/blob/v0.0.26/docs/windows-bootstrap.md). El instalador oficial comprueba SHA-256 y puede añadir Blood al PATH del usuario. Descarga e inspecciona el instalador antes de ejecutarlo.
 
-Este repositorio se comprobó con Blood 0.0.26, LLVM 23.1.7 y Visual Studio Build Tools 2022. No actualices a ciegas si estás a mitad de un ejercicio.
+Este repositorio se comprobó con Blood 0.0.26, LLVM 23.1.7 y Visual Studio Build Tools 2022. No actualices a ciegas si estás a mitad de un ejercicio. En Windows, el pin no descarga automáticamente otro compilador: instala manualmente la versión fijada si falta. `blood toolchain use X.Y.Z` cambia el pin; hacerlo es una migración que requiere revisar las notas y volver a validar. El selector requiere PowerShell 7; la ejecución de este repositorio se ha validado con PowerShell 7.7, no con todas sus versiones anteriores.
 
 ## Comprobar
 

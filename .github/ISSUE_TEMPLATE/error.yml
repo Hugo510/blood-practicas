@@ -1,0 +1,35 @@
+name: Reportar un error
+description: Problema en un enunciado, test, ejemplo o herramienta.
+title: "[Error]: "
+body:
+  - type: markdown
+    attributes:
+      value: Revisa primero docs/DIAGNOSTICOS.md. No incluyas credenciales ni datos privados. Para vulnerabilidades usa SECURITY.md.
+  - type: input
+    id: ubicacion
+    attributes:
+      label: Ejercicio o archivo
+      placeholder: "Ejercicio 07, scripts/practicar.ps1, etc."
+    validations:
+      required: true
+  - type: textarea
+    id: entorno
+    attributes:
+      label: Entorno y versión
+      description: Sistema operativo, salida de blood --version y versión de PowerShell si usas el selector.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduccion
+    attributes:
+      label: Cómo reproducir
+      description: Comando exacto, entrada mínima y pasos.
+    validations:
+      required: true
+  - type: textarea
+    id: resultado
+    attributes:
+      label: Resultado esperado y observado
+      description: Incluye la salida relevante. Una aserción roja en una plantilla es esperada; explica qué contradice el enunciado.
+    validations:
+      required: true

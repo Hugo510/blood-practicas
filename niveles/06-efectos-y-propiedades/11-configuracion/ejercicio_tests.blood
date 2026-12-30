@@ -22,3 +22,20 @@ test "e11_textos_invalidos" {
         assert leer_limite("/vacio.txt") == 25
     }
 }
+
+test "e11_formato_decimal_y_limites" {
+    provide { std.sys.MemFs } {
+        std.sys.write_text("/n.txt", "\t+00050\r\n")?
+        assert leer_limite("/n.txt") == 50
+        std.sys.write_text("/n.txt", "18446744073709551615")?
+        assert leer_limite("/n.txt") == 18446744073709551615u64
+        std.sys.write_text("/n.txt", "50x")?
+        assert leer_limite("/n.txt") == 25
+        std.sys.write_text("/n.txt", "1_000")?
+        assert leer_limite("/n.txt") == 25
+        std.sys.write_text("/n.txt", "1.5")?
+        assert leer_limite("/n.txt") == 25
+        std.sys.write_text("/n.txt", "0x10")?
+        assert leer_limite("/n.txt") == 25
+    }
+}

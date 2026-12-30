@@ -76,7 +76,8 @@ Ese uso directo no registra progreso en el selector. El script requiere PowerShe
 - [Bitácora de aprendizaje](PROGRESO.md): comprensión y reflexión, aparte de los tests.
 - [Referencias del diseño](docs/REFERENCIAS.md): Rustlings, Go by Example y Exercism.
 - [Cómo aportar ejercicios](CONTRIBUTING.md): objetivos, límites y criterios de calidad.
-- [Validación](docs/VALIDACION.md) y [cambios](CHANGELOG.md).
+- [Validación](docs/VALIDACION.md), [auditoría por ejercicio](docs/AUDITORIA.md) y [cambios](CHANGELOG.md).
+- [Ayuda](.github/SUPPORT.md), [código de conducta](CODE_OF_CONDUCT.md) y [seguridad](SECURITY.md).
 
 Los ejemplos de la primera sesión se conservan en `main.blood`, `ejercicios.blood` y `ejercicios_tests.blood`. `blood run` ejecuta ese saludo inicial; no selecciona un reto.
 

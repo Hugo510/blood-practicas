@@ -7,3 +7,10 @@ test "e09_division" {
     assert dividir(8, 0) is .None
     assert dividir(0, 0) is .None
 }
+
+test "e09_extremos_u64" {
+    assert dividir(18446744073709551615u64, 1) is .Some(18446744073709551615u64)
+    assert dividir(18446744073709551615u64, 18446744073709551615u64) is .Some(1)
+    assert dividir(1, 18446744073709551615u64) is .Some(0)
+    assert dividir(18446744073709551615u64, 0) is .None
+}

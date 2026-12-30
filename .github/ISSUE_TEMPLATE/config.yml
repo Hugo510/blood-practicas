@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Reporte privado de seguridad
+    url: https://github.com/Hugo510/blood-practicas/security/advisories/new
+    about: Usa este canal para vulnerabilidades en las herramientas del repositorio.

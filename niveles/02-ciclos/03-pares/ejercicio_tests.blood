@@ -13,3 +13,8 @@ test "e03_limite_exclusivo" {
     assert sumar_pares(7) == 12
     assert sumar_pares(8) == 12
 }
+
+test "e03_extremo_del_dominio" {
+    assert sumar_pares(9999) == 24995000
+    assert sumar_pares(10000) == 24995000
+}

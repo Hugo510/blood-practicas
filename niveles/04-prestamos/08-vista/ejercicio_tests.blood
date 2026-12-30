@@ -13,3 +13,12 @@ test "e08_bytes_y_empates" {
     assert mas_largo("é", "ab") == "é"
     assert mas_largo("ab", "é") == "ab"
 }
+
+test "e08_textos_construidos" {
+    let corto = "x"
+    let largo = "un texto"
+    largo.push(" construido que supera los veintitres bytes")
+    assert mas_largo(corto, largo) == largo
+    assert mas_largo(largo, corto) == largo
+    assert mas_largo(corto, "") == corto
+}

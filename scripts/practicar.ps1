@@ -8,6 +8,8 @@ param(
     [ValidateSet('auto', 'vm', 'native')][string]$Motor = 'auto'
 )
 $ErrorActionPreference = 'Stop'
+# Nonzero native exits are normal for unsolved exercises and are handled explicitly.
+$PSNativeCommandUseErrorActionPreference = $false
 $repo = Split-Path -Parent $PSScriptRoot
 $catalogo = @(Get-Content (Join-Path $PSScriptRoot 'ejercicios.json') -Raw | ConvertFrom-Json)
 $estadoPath = Join-Path $repo '.practica/progreso.json'
@@ -50,7 +52,9 @@ function Get-Firma($Item, [string]$Version) {
         $lineas += $relativo + ':' + (Get-FileHash -LiteralPath $archivo.FullName -Algorithm SHA256).Hash
     }
     $bytes = [Text.Encoding]::UTF8.GetBytes($lineas -join "`n")
-    return [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($bytes))
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { return [BitConverter]::ToString($sha.ComputeHash($bytes)).Replace('-', '') }
+    finally { $sha.Dispose() }
 }
 
 function Get-Estado($Item, $Datos, [string]$Version) {

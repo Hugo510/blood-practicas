@@ -8,7 +8,7 @@ El ejemplo enseña el concepto con otro problema; tu reto sigue en `ejercicio.bl
 
 ## Objetivo
 
-Implementa `costo_envio(tipo: Envio) -> u64`. Normal cuesta 5000 centavos, Express 10000 y Recoger 0.
+Implementa `costo_envio(tipo: Envio) -> u64`. Normal cuesta 5000 centavos, Express 10000 y Recoger 0. El dominio son las tres variantes del enum: no hay una cuarta variante inválida que debas fabricar.
 
 ## Trabajo
 

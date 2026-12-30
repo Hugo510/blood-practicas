@@ -8,7 +8,7 @@ El ejemplo enseña el concepto con otro problema; tu reto sigue en `ejercicio.bl
 
 ## Objetivo
 
-Implementa `sumar_pares(n: u64) -> u64`. Suma los pares de `0..n`, sin incluir n. Dominio: 0..10_000.
+Implementa `sumar_pares(n: u64) -> u64`. Suma los pares de `0..n`, sin incluir n. Dominio: de 0 a 10_000, ambos incluidos; fuera de ese dominio no se exige comportamiento.
 
 ## Trabajo
 
@@ -63,7 +63,7 @@ Recorre el rango con un acumulador; solo actualízalo cuando el número cumpla l
 
 ## Extensión opcional
 
-Agrega casos consecutivos, por ejemplo n=7 y n=8. Explica por qué pueden coincidir.
+Elige otros dos límites consecutivos y explica cuándo cambia la suma. Escribe tus predicciones antes de ejecutarlos.
 
 ---
 

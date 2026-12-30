@@ -2,6 +2,8 @@
 
 El objetivo es aprender de forma gradual con Blood 0.0.26. Una buena incorporación enseña un concepto, tiene límites explícitos y permite comprobar avance sin revelar la solución.
 
+Consulta el [código de conducta](CODE_OF_CONDUCT.md). Para dudas o errores usa los formularios de issues; para información sensible consulta [SECURITY.md](SECURITY.md).
+
 ## Un ejercicio debe incluir
 
 - Objetivo, dominio de entradas y resultado observable.
@@ -31,3 +33,7 @@ El último comando debe fallar por una aserción si el ejercicio sigue sin resol
 No debilites tests para ocultar fallos. Tampoco consideres `blood test` global un control que deba estar verde con todas las plantillas pendientes. Documenta qué comprobaste realmente.
 
 Usa commits pequeños, por ejemplo `docs(nivel02): aclara los rangos exclusivos`.
+
+## Lint educativo
+
+Ejecuta `blood lint`. `blood-lint.json` permite únicamente `unwired_export` porque estos exports se ejercitan desde tests, y documenta `Linea` como affine. Los consejos `unused_fails` y `unused_needs` de las plantillas no se corrigen eliminando sus contratos. No añadas reglas a allow sin justificarlo; el resto de advertencias debe revisarse.

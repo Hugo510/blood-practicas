@@ -8,7 +8,7 @@ El ejemplo enseña el concepto con otro problema; tu reto sigue en `ejercicio.bl
 
 ## Objetivo
 
-Implementa `leer_limite(path: str) -> u64 needs { std.sys.Fs }`. Lee y recorta el texto, luego conviértelo a u64. Si falta el archivo o no es un entero válido, devuelve 25. El cero sí es válido.
+Implementa `leer_limite(path: str) -> u64 needs { std.sys.Fs }`. Lee el texto y elimina espacios exteriores con trim. Acepta el decimal que reconoce std.num.parse_u64 en Blood 0.0.26: permite signo + inicial y ceros a la izquierda. No acepta signo negativo, separadores, fracciones, prefijos de base ni contenido sobrante. Si falla la lectura o la conversión (incluido overflow), devuelve 25. Cero y u64.MAX son valores válidos. Esta política de respaldo es parte del ejercicio; en una aplicación real podrías distinguir las causas del fallo.
 
 ## Trabajo
 
@@ -65,7 +65,7 @@ Decide un respaldo para la lectura y otro para la conversión; usa el valor pred
 
 ## Extensión opcional
 
-Prueba un número negativo y un número mayor que u64.MAX: ambos deben devolver 25.
+Diseña una variante que devuelva un error tipado para distinguir archivo ausente de contenido inválido; conserva la función original y sus tests.
 
 ---
 

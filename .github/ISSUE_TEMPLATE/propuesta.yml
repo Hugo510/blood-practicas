@@ -1,0 +1,24 @@
+name: Proponer una mejora
+description: Mejorar una explicación, la progresión o un ejercicio.
+title: "[Propuesta]: "
+body:
+  - type: input
+    id: ubicacion
+    attributes:
+      label: Nivel, ejercicio o documento
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: Qué dificultad encontraste
+      description: Explica la confusión o el concepto que falta.
+    validations:
+      required: true
+  - type: textarea
+    id: propuesta
+    attributes:
+      label: Cambio propuesto y cómo comprobarlo
+      description: Describe el beneficio para quien aprende, los requisitos previos y un caso de aceptación.
+    validations:
+      required: true

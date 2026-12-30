@@ -8,7 +8,7 @@ El ejemplo enseña el concepto con otro problema; tu reto sigue en `ejercicio.bl
 
 ## Objetivo
 
-Implementa `paginas(filas: u64) -> u64` para páginas de 25 elementos. Cero filas requiere cero páginas. Dominio: 0..1_000_000. Además de ejemplos, los tests comprueban cobertura y ausencia de páginas sobrantes con entradas generadas.
+Implementa `paginas(filas: u64) -> u64` para páginas de 25 elementos. Cero filas requiere cero páginas. Dominio: de 0 a 1_000_000, ambos incluidos; fuera de ese dominio no se exige comportamiento. Además de ejemplos, los tests comprueban cobertura y ausencia de páginas sobrantes con entradas generadas.
 
 ## Trabajo
 

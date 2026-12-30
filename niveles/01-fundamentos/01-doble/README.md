@@ -8,7 +8,7 @@ El ejemplo enseña el concepto con otro problema; tu reto sigue en `ejercicio.bl
 
 ## Objetivo
 
-Implementa `doble(n: u64) -> u64`. Devuelve el doble de n. Dominio: 0..1_000_000.
+Implementa `doble(n: u64) -> u64`. Devuelve el doble de n. Dominio: de 0 a 1_000_000, ambos incluidos; fuera de ese dominio no se exige comportamiento.
 
 ## Trabajo
 

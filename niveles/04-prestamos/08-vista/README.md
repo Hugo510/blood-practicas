@@ -8,7 +8,7 @@ El ejemplo enseña el concepto con otro problema; tu reto sigue en `ejercicio.bl
 
 ## Objetivo
 
-Implementa `mas_largo(a: str, b: str) -> view str`. Presta el texto con más bytes; en empate elige a. No uses clone ni construyas otro string.
+Implementa `mas_largo(a: str, b: str) -> view str`. Presta el texto con más bytes; en empate elige a. No uses clone ni construyas otro string. Los tests verifican valor y desempate; la ausencia de copias requiere revisar la implementación, no se mide automáticamente.
 
 ## Trabajo
 

@@ -8,7 +8,7 @@ El ejemplo enseña el concepto con otro problema; tu reto sigue en `ejercicio.bl
 
 ## Objetivo
 
-Implementa `maximo(a: u64, b: u64, c: u64) -> u64`. Devuelve el mayor; acepta empates.
+Implementa `maximo(a: u64, b: u64, c: u64) -> u64`. Devuelve el mayor; acepta empates. Los tres argumentos pueden tomar cualquier valor de u64, incluido cero y u64.MAX.
 
 ## Trabajo
 

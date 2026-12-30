@@ -1,0 +1,7 @@
+namespace blood_practicas.e06
+
+test "e06_envio" {
+    assert costo_envio(.Normal) == 5000
+    assert costo_envio(.Express) == 10000
+    assert costo_envio(.Recoger) == 0
+}

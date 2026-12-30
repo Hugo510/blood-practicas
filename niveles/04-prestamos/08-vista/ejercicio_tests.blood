@@ -1,0 +1,9 @@
+namespace blood_practicas.e08
+
+test "e08_vista" {
+    assert mas_largo("sol", "planeta") == "planeta"
+    assert mas_largo("planeta", "sol") == "planeta"
+    assert mas_largo("uno", "dos") == "uno"
+    assert mas_largo("", "x") == "x"
+    assert mas_largo("", "") == ""
+}

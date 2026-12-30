@@ -1,0 +1,6 @@
+namespace blood_practicas.e07
+
+pub fn retirar(mut saldo: u64, monto: u64) -> bool {
+    // TODO
+    false
+}

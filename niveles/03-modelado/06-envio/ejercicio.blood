@@ -1,0 +1,9 @@
+namespace blood_practicas.e06
+
+@derive(Copy, Eq)
+pub enum Envio { Normal, Express, Recoger }
+
+pub fn costo_envio(tipo: Envio) -> u64 {
+    // TODO
+    0
+}

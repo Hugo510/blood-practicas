@@ -1,0 +1,17 @@
+namespace blood_practicas.e12
+
+test "e12_paginacion_ejemplos" {
+    assert paginas(0) == 0
+    assert paginas(1) == 1
+    assert paginas(25) == 1
+    assert paginas(26) == 2
+    assert paginas(50) == 2
+    assert paginas(1000000) == 40000
+}
+
+test "e12_paginacion_propiedades" (seed: u64, mut random: std.Tape) {
+    let filas = random.pick(1000001)
+    let total = paginas(filas)
+    assert total * 25 >= filas
+    if total > 0 { assert (total - 1) * 25 < filas }
+}

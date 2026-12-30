@@ -1,0 +1,9 @@
+namespace blood_practicas.e10
+
+@derive(Copy, Show)
+pub struct PorcentajeInvalido { valor: u64 }
+
+pub fn validar(n: u64) -> u64 fails { PorcentajeInvalido } {
+    // TODO
+    n
+}

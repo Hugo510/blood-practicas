@@ -1,0 +1,8 @@
+namespace blood_practicas.e01
+
+test "e01_doble" {
+    assert doble(0) == 0
+    assert doble(1) == 2
+    assert doble(21) == 42
+    assert doble(1000000) == 2000000
+}

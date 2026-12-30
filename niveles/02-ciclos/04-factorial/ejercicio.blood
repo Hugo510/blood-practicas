@@ -1,0 +1,6 @@
+namespace blood_practicas.e04
+
+pub fn factorial(n: u64) -> u64 {
+    // TODO
+    0
+}

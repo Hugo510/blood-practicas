@@ -1,0 +1,14 @@
+namespace blood_practicas.e10
+
+test "e10_porcentaje_valido" {
+    assert validar(0)? == 0
+    assert validar(50)? == 50
+    assert validar(100)? == 100
+}
+
+test "e10_porcentaje_invalido" {
+    let resultado = try validar(101)
+    assert resultado is .Err(PorcentajeInvalido { valor: 101 })
+    let grande = try validar(1000)
+    assert grande is .Err(PorcentajeInvalido { valor: 1000 })
+}

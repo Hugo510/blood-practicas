@@ -1,0 +1,6 @@
+namespace blood_practicas.e03
+
+pub fn sumar_pares(n: u64) -> u64 {
+    // TODO
+    0
+}

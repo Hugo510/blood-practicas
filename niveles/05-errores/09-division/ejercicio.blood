@@ -1,0 +1,6 @@
+namespace blood_practicas.e09
+
+pub fn dividir(a: u64, b: u64) -> Option<u64> {
+    // TODO
+    .None
+}

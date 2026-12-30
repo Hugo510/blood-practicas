@@ -1,0 +1,6 @@
+namespace blood_practicas.e12
+
+pub fn paginas(filas: u64) -> u64 {
+    // TODO
+    0
+}

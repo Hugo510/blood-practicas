@@ -1,0 +1,9 @@
+namespace blood_practicas.e03
+
+test "e03_pares" {
+    assert sumar_pares(0) == 0
+    assert sumar_pares(2) == 0
+    assert sumar_pares(3) == 2
+    assert sumar_pares(6) == 6
+    assert sumar_pares(10) == 20
+}

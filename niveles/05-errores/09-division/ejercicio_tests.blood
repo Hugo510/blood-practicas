@@ -1,0 +1,9 @@
+namespace blood_practicas.e09
+
+test "e09_division" {
+    assert dividir(8, 2) is .Some(4)
+    assert dividir(7, 2) is .Some(3)
+    assert dividir(0, 2) is .Some(0)
+    assert dividir(8, 0) is .None
+    assert dividir(0, 0) is .None
+}

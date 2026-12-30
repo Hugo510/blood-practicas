@@ -1,0 +1,21 @@
+namespace blood_practicas
+
+test "suma cero elementos" {
+    assert sumar_hasta(0) == 0
+}
+
+test "suma de cero a cuatro" {
+    assert sumar_hasta(5) == 10
+}
+
+test "incrementa la variable original" {
+    let contador: u64 = 10
+    incrementar(mut contador)
+    assert contador == 11
+}
+
+test "reemplaza el reloj por uno fijo" {
+    provide { std.sys.Clock.Fixed } {
+        assert ahora() == 0
+    }
+}

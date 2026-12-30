@@ -1,0 +1,6 @@
+namespace blood_practicas.e11
+
+pub fn leer_limite(path: str) -> u64 needs { std.sys.Fs } {
+    // TODO
+    25
+}

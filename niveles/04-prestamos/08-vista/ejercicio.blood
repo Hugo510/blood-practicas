@@ -1,0 +1,6 @@
+namespace blood_practicas.e08
+
+pub fn mas_largo(a: str, b: str) -> view str {
+    // TODO: de momento siempre presta a.
+    a
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "Id": "01",
+    "Nivel": "01",
+    "Titulo": "Funciones y tipos",
+    "Carpeta": "niveles/01-fundamentos/01-doble",
+    "Motor": "vm"
+  },
+  {
+    "Id": "02",
+    "Nivel": "01",
+    "Titulo": "Condicionales",
+    "Carpeta": "niveles/01-fundamentos/02-maximo",
+    "Motor": "vm"
+  },
+  {
+    "Id": "03",
+    "Nivel": "02",
+    "Titulo": "Acumuladores y rangos",
+    "Carpeta": "niveles/02-ciclos/03-pares",
+    "Motor": "vm"
+  },
+  {
+    "Id": "04",
+    "Nivel": "02",
+    "Titulo": "Casos límite",
+    "Carpeta": "niveles/02-ciclos/04-factorial",
+    "Motor": "vm"
+  },
+  {
+    "Id": "05",
+    "Nivel": "03",
+    "Titulo": "Estructuras",
+    "Carpeta": "niveles/03-modelado/05-subtotal",
+    "Motor": "vm"
+  },
+  {
+    "Id": "06",
+    "Nivel": "03",
+    "Titulo": "Enums y match",
+    "Carpeta": "niveles/03-modelado/06-envio",
+    "Motor": "vm"
+  },
+  {
+    "Id": "07",
+    "Nivel": "04",
+    "Titulo": "Préstamo mutable",
+    "Carpeta": "niveles/04-prestamos/07-retiro",
+    "Motor": "vm"
+  },
+  {
+    "Id": "08",
+    "Nivel": "04",
+    "Titulo": "Vistas sin copias",
+    "Carpeta": "niveles/04-prestamos/08-vista",
+    "Motor": "vm"
+  },
+  {
+    "Id": "09",
+    "Nivel": "05",
+    "Titulo": "Option",
+    "Carpeta": "niveles/05-errores/09-division",
+    "Motor": "vm"
+  },
+  {
+    "Id": "10",
+    "Nivel": "05",
+    "Titulo": "Fallos tipados",
+    "Carpeta": "niveles/05-errores/10-porcentaje",
+    "Motor": "vm"
+  },
+  {
+    "Id": "11",
+    "Nivel": "06",
+    "Titulo": "Sistema de archivos simulado",
+    "Carpeta": "niveles/06-efectos-y-propiedades/11-configuracion",
+    "Motor": "native"
+  },
+  {
+    "Id": "12",
+    "Nivel": "06",
+    "Titulo": "Pruebas generativas",
+    "Carpeta": "niveles/06-efectos-y-propiedades/12-paginacion",
+    "Motor": "vm"
+  }
+]

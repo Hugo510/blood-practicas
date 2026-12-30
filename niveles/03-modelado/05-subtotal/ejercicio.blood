@@ -1,0 +1,8 @@
+namespace blood_practicas.e05
+
+pub struct Linea { precio: u64, cantidad: u64 }
+
+pub fn subtotal(linea: Linea) -> u64 {
+    // TODO
+    0
+}

@@ -1,0 +1,17 @@
+namespace blood_practicas.e07
+
+test "e07_retiro_valido" {
+    let saldo: u64 = 100
+    assert retirar(mut saldo, 30)
+    assert saldo == 70
+    assert retirar(mut saldo, 70)
+    assert saldo == 0
+}
+
+test "e07_retiro_rechazado_y_cero" {
+    let saldo: u64 = 20
+    assert !retirar(mut saldo, 21)
+    assert saldo == 20
+    assert retirar(mut saldo, 0)
+    assert saldo == 20
+}

@@ -1,0 +1,13 @@
+namespace blood_practicas.e11
+
+test "e11_configuracion" {
+    provide { std.sys.MemFs } {
+        std.sys.write_text("/limite.txt", " 50\n")?
+        assert leer_limite("/limite.txt") == 50
+        std.sys.write_text("/limite.txt", "0")?
+        assert leer_limite("/limite.txt") == 0
+        std.sys.write_text("/limite.txt", "hola")?
+        assert leer_limite("/limite.txt") == 25
+        assert leer_limite("/ausente.txt") == 25
+    }
+}

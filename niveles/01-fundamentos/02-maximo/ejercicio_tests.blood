@@ -1,0 +1,9 @@
+namespace blood_practicas.e02
+
+test "e02_maximo" {
+    assert maximo(9, 2, 3) == 9
+    assert maximo(2, 9, 3) == 9
+    assert maximo(2, 3, 9) == 9
+    assert maximo(7, 7, 2) == 7
+    assert maximo(0, 0, 0) == 0
+}

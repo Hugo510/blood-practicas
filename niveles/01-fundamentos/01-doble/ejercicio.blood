@@ -1,0 +1,6 @@
+namespace blood_practicas.e01
+
+pub fn doble(n: u64) -> u64 {
+    // TODO: reemplaza el resultado provisional.
+    0
+}

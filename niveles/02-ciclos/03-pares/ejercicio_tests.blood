@@ -7,3 +7,9 @@ test "e03_pares" {
     assert sumar_pares(6) == 6
     assert sumar_pares(10) == 20
 }
+
+test "e03_limite_exclusivo" {
+    assert sumar_pares(1) == 0
+    assert sumar_pares(7) == 12
+    assert sumar_pares(8) == 12
+}

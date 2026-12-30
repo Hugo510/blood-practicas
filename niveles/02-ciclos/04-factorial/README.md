@@ -1,5 +1,11 @@
 # 04. Casos límite
 
+## Antes de empezar
+
+Lee la [introducción del nivel](../README.md) y su ejemplo comentado. Recomendado: completar el ejercicio 03.
+
+El ejemplo enseña el concepto con otro problema; tu reto sigue en `ejercicio.blood`.
+
 ## Objetivo
 
 Implementa `factorial(n: u64) -> u64` con un ciclo. Dominio: 0..20 inclusive; fuera de ese rango no se exige comportamiento. Recuerda que 0! = 1.
@@ -23,12 +29,28 @@ blood check
 blood test -k e04_ --engine vm
 ```
 
-## Pista opcional
+## Pistas graduales
+
+Intenta resolverlo antes de abrirlas. Puedes pedirlas desde la terminal con `-Accion pista -Pista 1`, `2` o `3`.
 
 <details>
-<summary>Ver una pista</summary>
+<summary>Pista 1</summary>
 
-El acumulador de un producto empieza en 1. Puedes usar `while` o `1..=n`.
+Comprueba primero qué debe ocurrir si no hay ningún factor que multiplicar.
+
+</details>
+
+<details>
+<summary>Pista 2</summary>
+
+El elemento neutro de un producto es diferente al de una suma.
+
+</details>
+
+<details>
+<summary>Pista 3</summary>
+
+Multiplica sucesivamente los enteros desde el primero hasta n; conserva el resultado inicial cuando n sea cero.
 
 </details>
 
@@ -42,3 +64,7 @@ El acumulador de un producto empieza en 1. Puedes usar `while` o `1..=n`.
 ## Extensión opcional
 
 Investiga por qué se limita el dominio cuando se trabaja con u64.
+
+---
+
+[Ruta completa](../../../README.md) · [Anterior: 03](../03-pares/README.md) · [Siguiente: 05](../../03-modelado/05-subtotal/README.md)

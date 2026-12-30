@@ -1,0 +1,11 @@
+namespace blood_practicas.conceptos.n01
+
+// El parámetro se presta para lectura; la comparación devuelve un bool.
+pub fn es_cero(n: u64) -> bool {
+    n == 0
+}
+
+test "concepto_n01_comparacion" {
+    assert es_cero(0)
+    assert !es_cero(8)
+}

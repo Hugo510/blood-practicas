@@ -7,3 +7,9 @@ test "e02_maximo" {
     assert maximo(7, 7, 2) == 7
     assert maximo(0, 0, 0) == 0
 }
+
+test "e02_empates" {
+    assert maximo(7, 7, 7) == 7
+    assert maximo(1, 9, 9) == 9
+    assert maximo(9, 1, 9) == 9
+}

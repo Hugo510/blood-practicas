@@ -12,3 +12,6 @@
 !.env.example
 .DS_Store
 Thumbs.db
+
+# Estado de aprendizaje de cada clon
+.practica/

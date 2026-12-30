@@ -12,3 +12,8 @@ test "e10_porcentaje_invalido" {
     let grande = try validar(1000)
     assert grande is .Err(PorcentajeInvalido { valor: 1000 })
 }
+
+test "e10_valor_maximo" {
+    let resultado = try validar(18446744073709551615u64)
+    assert resultado is .Err(PorcentajeInvalido { valor: 18446744073709551615u64 })
+}

@@ -16,6 +16,17 @@ Marca cada ejercicio después de pasar sus tests, añadir un caso y explicar la 
 - [ ] 12. Pruebas generativas
 - [ ] Proyecto final: mini inventario
 
+El selector mantiene por separado un registro técnico en `.practica/`, ignorado por Git. Estas casillas son tu autoevaluación, no se actualizan automáticamente.
+
 ## Bitácora
 
 Después de cada ejercicio escribe aquí: qué aprendí, qué error encontré y cómo lo corregí. Pasar los tests no sustituye entender la solución.
+
+### Plantilla para cada sesión
+
+- Ejercicio y fecha:
+- Mi predicción antes de ejecutar:
+- Caso que falló y causa:
+- Regla de Blood que aprendí:
+- Caso nuevo que agregué:
+- Cómo explicaría mi solución sin mirar el código:

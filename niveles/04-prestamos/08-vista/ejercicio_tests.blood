@@ -7,3 +7,9 @@ test "e08_vista" {
     assert mas_largo("", "x") == "x"
     assert mas_largo("", "") == ""
 }
+
+test "e08_bytes_y_empates" {
+    // é ocupa dos bytes UTF-8; no elegimos por número de caracteres.
+    assert mas_largo("é", "ab") == "é"
+    assert mas_largo("ab", "é") == "ab"
+}

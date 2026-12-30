@@ -4,83 +4,189 @@
     "Nivel": "01",
     "Titulo": "Funciones y tipos",
     "Carpeta": "niveles/01-fundamentos/01-doble",
-    "Motor": "vm"
+    "Motor": "vm",
+    "Concepto": "niveles/01-fundamentos/README.md",
+    "Prerequisitos": [],
+    "Pistas": [
+      "Identifica qué entra y qué tipo debe salir. Un caso con cero ayuda a comprobar tu idea.",
+      "Busca la operación aritmética que expresa el doble; no necesitas estado ni ciclos.",
+      "Calcula el resultado a partir de n y déjalo como última expresión de la función."
+    ]
   },
   {
     "Id": "02",
     "Nivel": "01",
     "Titulo": "Condicionales",
     "Carpeta": "niveles/01-fundamentos/02-maximo",
-    "Motor": "vm"
+    "Motor": "vm",
+    "Concepto": "niveles/01-fundamentos/README.md",
+    "Prerequisitos": [
+      "01"
+    ],
+    "Pistas": [
+      "El mayor puede estar en cualquiera de las tres posiciones, y puede haber empates.",
+      "Conserva el mejor candidato visto hasta el momento y compáralo con los otros.",
+      "Empieza con uno de los argumentos, revisa los otros dos y devuelve el candidato final."
+    ]
   },
   {
     "Id": "03",
     "Nivel": "02",
     "Titulo": "Acumuladores y rangos",
     "Carpeta": "niveles/02-ciclos/03-pares",
-    "Motor": "vm"
+    "Motor": "vm",
+    "Concepto": "niveles/02-ciclos/README.md",
+    "Prerequisitos": [
+      "02"
+    ],
+    "Pistas": [
+      "Distingue el límite exclusivo de los números que realmente visitas.",
+      "El resto al dividir entre dos te permite decidir si un número es par.",
+      "Recorre el rango con un acumulador; solo actualízalo cuando el número cumpla la condición."
+    ]
   },
   {
     "Id": "04",
     "Nivel": "02",
     "Titulo": "Casos límite",
     "Carpeta": "niveles/02-ciclos/04-factorial",
-    "Motor": "vm"
+    "Motor": "vm",
+    "Concepto": "niveles/02-ciclos/README.md",
+    "Prerequisitos": [
+      "03"
+    ],
+    "Pistas": [
+      "Comprueba primero qué debe ocurrir si no hay ningún factor que multiplicar.",
+      "El elemento neutro de un producto es diferente al de una suma.",
+      "Multiplica sucesivamente los enteros desde el primero hasta n; conserva el resultado inicial cuando n sea cero."
+    ]
   },
   {
     "Id": "05",
     "Nivel": "03",
     "Titulo": "Estructuras",
     "Carpeta": "niveles/03-modelado/05-subtotal",
-    "Motor": "vm"
+    "Motor": "vm",
+    "Concepto": "niveles/03-modelado/README.md",
+    "Prerequisitos": [
+      "04"
+    ],
+    "Pistas": [
+      "Precio y cantidad son datos diferentes del mismo objeto.",
+      "Lee los campos con punto. Mantén la unidad monetaria en centavos durante el cálculo.",
+      "Piensa cuánto cuesta una unidad y cómo cambia ese importe cuando compras varias."
+    ]
   },
   {
     "Id": "06",
     "Nivel": "03",
     "Titulo": "Enums y match",
     "Carpeta": "niveles/03-modelado/06-envio",
-    "Motor": "vm"
+    "Motor": "vm",
+    "Concepto": "niveles/03-modelado/README.md",
+    "Prerequisitos": [
+      "05"
+    ],
+    "Pistas": [
+      "Cada variante representa un caso permitido, no un string libre.",
+      "match puede devolver un valor. Debe cubrir las tres alternativas del enum.",
+      "Asocia cada variante con la tarifa que aparece en el enunciado; evita un caso comodín que esconda variantes nuevas."
+    ]
   },
   {
     "Id": "07",
     "Nivel": "04",
     "Titulo": "Préstamo mutable",
     "Carpeta": "niveles/04-prestamos/07-retiro",
-    "Motor": "vm"
+    "Motor": "vm",
+    "Concepto": "niveles/04-prestamos/README.md",
+    "Prerequisitos": [
+      "06"
+    ],
+    "Pistas": [
+      "Un retiro rechazado no debe cambiar el saldo.",
+      "Verifica que puedas restar antes de hacer la resta: u64 no admite negativos.",
+      "Separa rechazo y éxito. En el éxito modifica el argumento mediante el préstamo mutable y comunica el resultado."
+    ]
   },
   {
     "Id": "08",
     "Nivel": "04",
     "Titulo": "Vistas sin copias",
     "Carpeta": "niveles/04-prestamos/08-vista",
-    "Motor": "vm"
+    "Motor": "vm",
+    "Concepto": "niveles/04-prestamos/README.md",
+    "Prerequisitos": [
+      "07"
+    ],
+    "Pistas": [
+      "La vista debe referirse a uno de los textos que recibiste.",
+      "Compara sus longitudes en bytes; el empate favorece al primer argumento.",
+      "Devuelve uno de los parámetros, no una copia. No necesitas fabricar un string dentro de la función."
+    ]
   },
   {
     "Id": "09",
     "Nivel": "05",
     "Titulo": "Option",
     "Carpeta": "niveles/05-errores/09-division",
-    "Motor": "vm"
+    "Motor": "vm",
+    "Concepto": "niveles/05-errores/README.md",
+    "Prerequisitos": [
+      "08"
+    ],
+    "Pistas": [
+      "Una división sin resultado válido debe distinguirse de una división cuyo resultado es cero.",
+      "Option tiene dos variantes. Comprueba el divisor antes de evaluar la división.",
+      "Reserva la ausencia para el divisor cero y envuelve el cociente entero en la variante con valor."
+    ]
   },
   {
     "Id": "10",
     "Nivel": "05",
     "Titulo": "Fallos tipados",
     "Carpeta": "niveles/05-errores/10-porcentaje",
-    "Motor": "vm"
+    "Motor": "vm",
+    "Concepto": "niveles/05-errores/README.md",
+    "Prerequisitos": [
+      "09"
+    ],
+    "Pistas": [
+      "Las fronteras válidas son cero y cien; el primer rechazo está inmediatamente después.",
+      "La firma ya declara el tipo del fallo. Conserva en él el valor de entrada.",
+      "Valida antes de devolver el valor normal. El test usa try para inspeccionar el error sin propagarlo."
+    ]
   },
   {
     "Id": "11",
     "Nivel": "06",
     "Titulo": "Sistema de archivos simulado",
     "Carpeta": "niveles/06-efectos-y-propiedades/11-configuracion",
-    "Motor": "native"
+    "Motor": "native",
+    "Concepto": "niveles/06-efectos-y-propiedades/README.md",
+    "Prerequisitos": [
+      "10"
+    ],
+    "Pistas": [
+      "Hay dos operaciones que pueden fallar: leer y convertir el texto.",
+      "Recorta los espacios antes de convertir. No confundas un cero válido con un error.",
+      "Decide un respaldo para la lectura y otro para la conversión; usa el valor predeterminado indicado en el enunciado."
+    ]
   },
   {
     "Id": "12",
     "Nivel": "06",
     "Titulo": "Pruebas generativas",
     "Carpeta": "niveles/06-efectos-y-propiedades/12-paginacion",
-    "Motor": "vm"
+    "Motor": "vm",
+    "Concepto": "niveles/06-efectos-y-propiedades/README.md",
+    "Prerequisitos": [
+      "11"
+    ],
+    "Pistas": [
+      "Separa páginas completas de elementos que todavía necesitan una página.",
+      "Una división entera descarta el resto. Pregúntate cuándo ese resto exige espacio adicional.",
+      "Comprueba simultáneamente que caben todas las filas y que quitar la última página dejaría alguna fuera."
+    ]
   }
 ]

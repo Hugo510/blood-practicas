@@ -1,0 +1,15 @@
+namespace blood_practicas.conceptos.n04
+
+// Una vista presta almacenamiento: no crea otro dueño.
+pub fn prestar(texto: str) -> view str { texto }
+
+// move transfiere el dueño. Aquí la función lo devuelve a quien llama.
+pub fn devolver(move texto: str) -> str { texto }
+
+test "concepto_n04_ownership" {
+    let original = "hola"
+    let vista = prestar(original)
+    assert vista.len() == 4
+    let recibido = devolver(move original)
+    assert recibido == "hola"
+}

@@ -1,0 +1,15 @@
+namespace blood_practicas.conceptos.n02
+
+// Este ejemplo cuenta elementos, sin depender de sus valores.
+pub fn cantidad(datos: [u64]) -> u64 {
+    let vistos: u64 = 0
+    for _ in datos {
+        vistos += 1
+    }
+    vistos
+}
+
+test "concepto_n02_recorrido" {
+    let datos: [u64; 3] = [4, 8, 15]
+    assert cantidad(datos) == 3
+}

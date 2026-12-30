@@ -11,3 +11,14 @@ test "e11_configuracion" {
         assert leer_limite("/ausente.txt") == 25
     }
 }
+
+test "e11_textos_invalidos" {
+    provide { std.sys.MemFs } {
+        std.sys.write_text("/negativo.txt", "-1")?
+        assert leer_limite("/negativo.txt") == 25
+        std.sys.write_text("/overflow.txt", "18446744073709551616")?
+        assert leer_limite("/overflow.txt") == 25
+        std.sys.write_text("/vacio.txt", "  ")?
+        assert leer_limite("/vacio.txt") == 25
+    }
+}

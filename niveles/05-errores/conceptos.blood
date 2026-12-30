@@ -1,0 +1,11 @@
+namespace blood_practicas.conceptos.n05
+
+// Primer byte, no primer carácter Unicode. La firma expresa esa diferencia.
+pub fn primer_byte(texto: str) -> Option<u8> {
+    if texto.is_empty() { .None } else { .Some(texto.byte(0)) }
+}
+
+test "concepto_n05_ausencia" {
+    assert primer_byte("") is .None
+    assert primer_byte("A") is .Some(65)
+}

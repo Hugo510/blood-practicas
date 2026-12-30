@@ -15,3 +15,9 @@ test "e12_paginacion_propiedades" (seed: u64, mut random: std.Tape) {
     assert total * 25 >= filas
     if total > 0 { assert (total - 1) * 25 < filas }
 }
+
+test "e12_fronteras" {
+    assert paginas(24) == 1
+    assert paginas(49) == 2
+    assert paginas(51) == 3
+}

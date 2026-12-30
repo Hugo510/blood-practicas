@@ -1,5 +1,11 @@
 # 01. Funciones y tipos
 
+## Antes de empezar
+
+Lee la [introducción del nivel](../README.md) y su ejemplo comentado. No requiere ejercicios anteriores.
+
+El ejemplo enseña el concepto con otro problema; tu reto sigue en `ejercicio.blood`.
+
 ## Objetivo
 
 Implementa `doble(n: u64) -> u64`. Devuelve el doble de n. Dominio: 0..1_000_000.
@@ -23,12 +29,28 @@ blood check
 blood test -k e01_ --engine vm
 ```
 
-## Pista opcional
+## Pistas graduales
+
+Intenta resolverlo antes de abrirlas. Puedes pedirlas desde la terminal con `-Accion pista -Pista 1`, `2` o `3`.
 
 <details>
-<summary>Ver una pista</summary>
+<summary>Pista 1</summary>
 
-La última expresión de una función es su resultado. No necesitas `return`.
+Identifica qué entra y qué tipo debe salir. Un caso con cero ayuda a comprobar tu idea.
+
+</details>
+
+<details>
+<summary>Pista 2</summary>
+
+Busca la operación aritmética que expresa el doble; no necesitas estado ni ciclos.
+
+</details>
+
+<details>
+<summary>Pista 3</summary>
+
+Calcula el resultado a partir de n y déjalo como última expresión de la función.
 
 </details>
 
@@ -42,3 +64,7 @@ La última expresión de una función es su resultado. No necesitas `return`.
 ## Extensión opcional
 
 Añade un test con un valor que no aparezca en los casos iniciales.
+
+---
+
+[Ruta completa](../../../README.md) · [Siguiente: 02](../02-maximo/README.md)

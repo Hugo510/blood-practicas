@@ -1,0 +1,19 @@
+namespace blood_practicas.conceptos.n03
+
+@derive(Copy)
+pub struct Punto { x: i64, y: i64 }
+
+@derive(Copy, Eq)
+pub enum Luz { Apagada, Encendida }
+
+// match obliga a contemplar todas las posibilidades del tipo.
+pub fn esta_encendida(luz: Luz) -> bool {
+    match luz { .Apagada => false, .Encendida => true }
+}
+
+test "concepto_n03_modelado" {
+    let origen = Punto { x: 0, y: 0 }
+    assert origen.x == 0
+    assert esta_encendida(.Encendida)
+    assert !esta_encendida(.Apagada)
+}

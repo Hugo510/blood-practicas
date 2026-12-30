@@ -1,0 +1,15 @@
+namespace blood_practicas.conceptos.n06
+
+pub fn instante() -> u64 needs { std.sys.Clock } {
+    std.sys.Clock.now()
+}
+
+test "concepto_n06_reloj" {
+    // El servicio cambia dentro de este bloque; no se consulta el reloj real.
+    provide { std.sys.Clock.Fixed } { assert instante() == 0 }
+}
+
+test "concepto_n06_propiedad" (seed: u64, mut random: std.Tape) {
+    let n = random.pick(1000)
+    assert n % 10 < 10
+}

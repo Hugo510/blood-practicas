@@ -1,92 +1,87 @@
-# Blood: ejercicios de menor a mayor dificultad
+# Blood · de los primeros pasos a los efectos
 
-Repositorio de práctica en español con **12 ejercicios en 6 niveles**, funciones por completar y tests ejecutables. Preparado y comprobado con **Blood 0.0.26 en Windows x86-64**.
+**12 ejercicios · 6 niveles · español · Blood 0.0.26 · Windows x86-64**
 
-Blood sigue en pre-alpha: una actualización puede cambiar sintaxis y APIs. Consulta [instalación](docs/INSTALACION.md) si todavía no tienes el compilador.
+Aprende leyendo un ejemplo pequeño, resolviendo un reto y comprobándolo con tests. Cada nivel tiene una introducción; cada ejercicio, tres pistas graduales. Las soluciones de los retos quedan a tu cargo.
 
-## Empezar
+> Blood está en pre-alpha. Este material se comprobó con 0.0.26; una versión nueva puede requerir ajustes. [Preparar el entorno](docs/INSTALACION.md).
+
+## Tu primera sesión
 
 ```powershell
 cd F:\proyectos\blood-practicas
-.\scripts\practicar.ps1
-.\scripts\practicar.ps1 -Ejercicio 1
+
+# Conoce el siguiente reto y lee su introducción de nivel.
+.\scripts\practicar.ps1 -Continuar -Accion leer
+
+# Edita ejercicio.blood y comprueba tu avance.
+.\scripts\practicar.ps1 -Continuar
 ```
 
-El primer comando lista la ruta de aprendizaje. El segundo comprueba el código y ejecuta solamente los tests del ejercicio 01. El selector usa VM salvo para el ejercicio 11, que necesita ejecución nativa en Windows incluso con MemFs.
+Si todavía no has empezado, el primer reto es [Funciones y tipos](niveles/01-fundamentos/01-doble/README.md). El script muestra qué archivo editar. Si clonaste el repositorio en otra ubicación, ajusta `cd`. Para una copia nueva usa `git clone https://github.com/Hugo510/blood-practicas.git`.
 
-**Los ejercicios empiezan sin resolver.** Sus tests fallan hasta que completas `ejercicio.blood`; eso forma parte de la práctica. `blood check` debe pasar desde el inicio. `blood test` sin filtro ejecuta todos los ejercicios, incluidos los pendientes, y por eso no empezará en verde.
+## El ciclo de práctica
 
-Sin el script de PowerShell, desde la raíz:
+**Lee → predice → implementa → prueba → explica → continúa.**
 
-```powershell
-blood check
-blood test -k e01_ --engine vm
-```
+1. Lee la introducción del nivel y ejecuta su ejemplo comentado.
+2. Lee los casos del ejercicio y observa el fallo inicial.
+3. Implementa la función conservando su firma.
+4. Ejecuta el selector: registra progreso solo si los tests seleccionados pasan.
+5. Añade un caso propio y explica lo aprendido en [PROGRESO.md](PROGRESO.md).
+6. Guarda un commit por reto y continúa con el siguiente.
+
+**Empezar en rojo es normal:** los retos traen implementaciones provisionales. `blood check` pasa desde el inicio; `blood test` sin filtro también ejecuta ejercicios pendientes y por eso fallará hasta resolverlos.
 
 ## Ruta de aprendizaje
 
-| Ejercicio | Nivel | Tema |
+| Nivel | Aprende | Retos |
 |---|---|---|
-| 01 | 01 | [Funciones y tipos](niveles/01-fundamentos/01-doble/README.md) |
-| 02 | 01 | [Condicionales](niveles/01-fundamentos/02-maximo/README.md) |
-| 03 | 02 | [Acumuladores y rangos](niveles/02-ciclos/03-pares/README.md) |
-| 04 | 02 | [Casos límite](niveles/02-ciclos/04-factorial/README.md) |
-| 05 | 03 | [Estructuras](niveles/03-modelado/05-subtotal/README.md) |
-| 06 | 03 | [Enums y match](niveles/03-modelado/06-envio/README.md) |
-| 07 | 04 | [Préstamo mutable](niveles/04-prestamos/07-retiro/README.md) |
-| 08 | 04 | [Vistas sin copias](niveles/04-prestamos/08-vista/README.md) |
-| 09 | 05 | [Option](niveles/05-errores/09-division/README.md) |
-| 10 | 05 | [Fallos tipados](niveles/05-errores/10-porcentaje/README.md) |
-| 11 | 06 | [Sistema de archivos simulado](niveles/06-efectos-y-propiedades/11-configuracion/README.md) |
-| 12 | 06 | [Pruebas generativas](niveles/06-efectos-y-propiedades/12-paginacion/README.md) |
+| [01 · Fundamentos](niveles/01-fundamentos/README.md) | Funciones, tipos y decisiones | [01 · Doble](niveles/01-fundamentos/01-doble/README.md), [02 · Máximo](niveles/01-fundamentos/02-maximo/README.md) |
+| [02 · Ciclos](niveles/02-ciclos/README.md) | Rangos, acumuladores y límites | [03 · Pares](niveles/02-ciclos/03-pares/README.md), [04 · Factorial](niveles/02-ciclos/04-factorial/README.md) |
+| [03 · Modelado](niveles/03-modelado/README.md) | Structs, enums y match | [05 · Subtotal](niveles/03-modelado/05-subtotal/README.md), [06 · Envío](niveles/03-modelado/06-envio/README.md) |
+| [04 · Préstamos](niveles/04-prestamos/README.md) | Mutación, ownership y vistas | [07 · Retiro](niveles/04-prestamos/07-retiro/README.md), [08 · Vista](niveles/04-prestamos/08-vista/README.md) |
+| [05 · Errores](niveles/05-errores/README.md) | Option y fallos tipados | [09 · División](niveles/05-errores/09-division/README.md), [10 · Porcentaje](niveles/05-errores/10-porcentaje/README.md) |
+| [06 · Efectos](niveles/06-efectos-y-propiedades/README.md) | Servicios y pruebas generativas | [11 · Configuración](niveles/06-efectos-y-propiedades/11-configuracion/README.md), [12 · Paginación](niveles/06-efectos-y-propiedades/12-paginacion/README.md) |
 
-## Cómo practicar
+Al terminar: [mini inventario](docs/PROYECTO-FINAL.md), un proyecto abierto para integrar lo aprendido.
 
-1. Lee el enunciado y los tests del ejercicio actual.
-2. Ejecuta sus tests para observar el estado inicial.
-3. Completa la función sin cambiar su firma.
-4. Añade un caso propio y vuelve a probar.
-5. Explica tu solución en una nota y marca [PROGRESO.md](PROGRESO.md).
-6. Guarda un commit por ejercicio, por ejemplo `feat(e01): implementa doble`.
-
-Las pistas son opcionales. El repositorio no contiene soluciones completas para los ejercicios. Los tres ejemplos de la sesión inicial se conservan en `ejercicios.blood`; puedes usarlos como referencia.
-
-## Herramientas
+## Comandos que vas a usar
 
 ```powershell
-.\scripts\practicar.ps1 -Ejercicio 7 -Accion check
-.\scripts\practicar.ps1 -Ejercicio 7 -Motor native
-blood test -k e12_ --engine vm --seeds 100
-blood test -k greets
-blood run
-blood guide language
-blood guide ownership
-blood guide effects
-blood guide testing
+.\scripts\practicar.ps1                             # Ruta y estado local
+.\scripts\practicar.ps1 -Continuar                  # Primer reto pendiente
+.\scripts\practicar.ps1 -Ejercicio 7                # Elegir un reto
+.\scripts\practicar.ps1 -Ejercicio 7 -Accion leer   # Leer su enunciado
+.\scripts\practicar.ps1 -Ejercicio 7 -Accion pista -Pista 1
+.\scripts\practicar.ps1 -Ejercicio 7 -Accion check  # Solo sintaxis y tipos
 ```
 
-`-Accion check` comprueba todo el paquete sin ejecutar tests. El programa de `blood run` sigue siendo el saludo inicial; los ejercicios se practican mediante sus tests. `-Motor native` requiere LLVM y las herramientas C++ de Windows. Se selecciona automáticamente para el ejercicio 11; los demás usan VM por defecto.
+El motor se elige automáticamente: VM para la mayoría y native para el ejercicio 11. Puedes elegir `-Motor native` si tu entorno lo permite. [Uso del selector y progreso](docs/PRACTICA.md).
 
-## Después del ejercicio 12
+Sin PowerShell, puedes practicar directamente desde la raíz:
 
-Construye el [mini inventario](docs/PROYECTO-FINAL.md), que combina estructuras, colecciones, errores y persistencia simulada.
+```text
+blood check
+blood test -k e01_ --engine vm
+blood test -k e11_ --engine native
+```
 
-## Estructura
+Ese uso directo no registra progreso en el selector. El script requiere PowerShell 7; la validación de este repositorio se hizo en Windows.
 
-- `niveles/`: enunciados, funciones pendientes y tests.
-- `scripts/`: selector de ejercicios para PowerShell, sin dependencias adicionales.
-- `docs/`: instalación y proyecto final.
-- `PROGRESO.md`: seguimiento manual de tu aprendizaje.
-- `main.blood`, `ejercicios.blood`, `ejercicios_tests.blood`: ejemplos iniciales conservados.
+## Material de apoyo
 
-## Documentación de referencia
+- [Sintaxis de bolsillo](docs/SINTAXIS.md): diferencias que suelen confundir al venir de Go o Rust.
+- [Diagnósticos frecuentes](docs/DIAGNOSTICOS.md): distingue instalación, compilación y aserciones.
+- [Bitácora de aprendizaje](PROGRESO.md): comprensión y reflexión, aparte de los tests.
+- [Referencias del diseño](docs/REFERENCIAS.md): Rustlings, Go by Example y Exercism.
+- [Cómo aportar ejercicios](CONTRIBUTING.md): objetivos, límites y criterios de calidad.
+- [Validación](docs/VALIDACION.md) y [cambios](CHANGELOG.md).
 
-- [Blood](https://blood-lang.org/)
-- [Guías de Blood 0.0.26](https://github.com/anomalyco/blood/tree/v0.0.26/docs/guide)
-- [Notas de versión](https://github.com/anomalyco/blood/releases/tag/v0.0.26)
+Los ejemplos de la primera sesión se conservan en `main.blood`, `ejercicios.blood` y `ejercicios_tests.blood`. `blood run` ejecuta ese saludo inicial; no selecciona un reto.
 
-Proyecto educativo independiente, sin afiliación con Anomaly. Comprobado en Windows; no se han validado aquí otros sistemas.
+## Alcance y licencia
 
-## Licencia
+No requiere servicios externos ni credenciales. La ruta cubre fundamentos; no pretende cubrir todo Blood. [MIT](LICENSE). Material educativo independiente, sin afiliación con Anomaly ni con los proyectos de referencia.
 
-[MIT](LICENSE). Consulta la [validación inicial](docs/VALIDACION.md).
+[Blood](https://blood-lang.org/) · [Guías 0.0.26](https://github.com/anomalyco/blood/tree/v0.0.26/docs/guide)

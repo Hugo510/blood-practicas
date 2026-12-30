@@ -1,5 +1,11 @@
 # 08. Vistas sin copias
 
+## Antes de empezar
+
+Lee la [introducción del nivel](../README.md) y su ejemplo comentado. Recomendado: completar el ejercicio 07.
+
+El ejemplo enseña el concepto con otro problema; tu reto sigue en `ejercicio.blood`.
+
 ## Objetivo
 
 Implementa `mas_largo(a: str, b: str) -> view str`. Presta el texto con más bytes; en empate elige a. No uses clone ni construyas otro string.
@@ -23,12 +29,28 @@ blood check
 blood test -k e08_ --engine vm
 ```
 
-## Pista opcional
+## Pistas graduales
+
+Intenta resolverlo antes de abrirlas. Puedes pedirlas desde la terminal con `-Accion pista -Pista 1`, `2` o `3`.
 
 <details>
-<summary>Ver una pista</summary>
+<summary>Pista 1</summary>
 
-`str.len()` mide bytes. La vista debe proceder de uno de los parámetros, no de una variable local.
+La vista debe referirse a uno de los textos que recibiste.
+
+</details>
+
+<details>
+<summary>Pista 2</summary>
+
+Compara sus longitudes en bytes; el empate favorece al primer argumento.
+
+</details>
+
+<details>
+<summary>Pista 3</summary>
+
+Devuelve uno de los parámetros, no una copia. No necesitas fabricar un string dentro de la función.
 
 </details>
 
@@ -42,3 +64,7 @@ blood test -k e08_ --engine vm
 ## Extensión opcional
 
 Experimenta con una vista viva y una mutación del texto original; observa el diagnóstico del compilador.
+
+---
+
+[Ruta completa](../../../README.md) · [Anterior: 07](../07-retiro/README.md) · [Siguiente: 09](../../05-errores/09-division/README.md)
